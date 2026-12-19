@@ -93,16 +93,21 @@ function rutaDeServicio(nodo, nombre) {
   return null;
 }
 
-// --- MiniReto 10: precioPaquete (10% descuento UNA vez por categoría padre) ---
+// --- MiniReto 10: precioPaquete (10% descuento UNA vez, no anidado) ---
 function precioPaquete(nodo) {
+  const totalBruto = _sumarPrecios(nodo);
+  // Descuento del 10% UNA vez sobre la suma plana de todos los servicios
+  return Math.round(totalBruto * 0.9);
+}
+
+function _sumarPrecios(nodo) {
   if (nodo.precio !== undefined) return nodo.precio;
   if (!nodo.subcategorias) return 0;
   let total = 0;
   for (const sub of nodo.subcategorias) {
-    total += precioPaquete(sub);
+    total += _sumarPrecios(sub);
   }
-  // Descuento del 10% solo UNA vez sobre el total de la categoría
-  return Math.round(total * 0.9);
+  return total;
 }
 
 // --- MiniReto 10: serviciosEnRango ---

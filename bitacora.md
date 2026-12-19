@@ -222,3 +222,19 @@ Patitas (raíz)
 ### Después de agregar Oftalmología
 - Servicios: 8 → 9
 - Profundidad: se mantiene en 3
+
+## MiniReto 10: Rutas y paquetes
+
+### Funciones implementadas
+- `buscarServicio(nodo, nombre)`: retorno temprano al encontrar
+- `rutaDeServicio(nodo, nombre)`: construye array de ruta ["Patitas","Cirugías","Esterilización","Gata"]
+- `precioPaquete(nodo)`: suma plana de precios × 0.9 (10% descuento UNA vez)
+- `serviciosEnRango(catalogo, min, max)`: filtra hojas por precio, retorna 5 servicios entre $80k-$150k
+
+### Error del descuento documentado
+Primera implementación anidaba el descuento: cada nivel aplicaba 10%.
+- Resultado: Cirugías = $645.300 (incorrecto)
+- Corrección: descuento UNA vez sobre la suma plana → $702.000 ✓
+
+### Brute force vs complemento
+`precioPaquete` suma todos los precios con recursión (brute force) y aplica el descuento una vez.
