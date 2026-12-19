@@ -194,3 +194,31 @@ El Editor usa dos pilas: `pilaDeshacer` y `pilaRehacer`.
 - Map: acceso O(1) por nombre
 - Cola (×2): urgencias y generales
 - Pila (×2): deshacer y rehacer
+
+## MiniReto 9: Catálogo anidado recursivo
+
+### Estructura del árbol
+```
+Patitas (raíz)
+├── Consultas
+│   ├── General ($50.000)
+│   ├── Especialista ($90.000)
+│   └── Urgencia ($120.000)
+├── Cirugías
+│   ├── Esterilización
+│   │   ├── Gata ($280.000)
+│   │   └── Perra ($350.000)
+│   └── Limpieza dental ($150.000)
+└── Vacunas
+    ├── Triple felina ($85.000)
+    └── Rabia ($45.000)
+```
+
+### Funciones recursivas
+- `contarServicios`: caso base = nodo hoja (tiene precio), caso recursivo = sumar hijos
+- `listarCatalogo`: usa nivel para indentar, distingue hoja de categoría
+- `profundidad`: devuelve 1 + max(profundidad hijos), base = 0 si no tiene hijos
+
+### Después de agregar Oftalmología
+- Servicios: 8 → 9
+- Profundidad: se mantiene en 3
