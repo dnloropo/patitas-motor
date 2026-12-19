@@ -147,3 +147,16 @@ Todas las operaciones son O(1) porque mantenemos referencia a `frente` y `final`
 - Cola (nodos): 16ms
 - Array (push/shift): 725ms
 - Array.shift() es O(n) porque desplaza todos los elementos
+
+## MiniReto 6: Urgencias primero (Recepción con dos colas)
+
+### Lógica de prioridad
+Recepcion tiene dos colas: `urgencias` y `generales`. El método `siguiente()` siempre desencola de urgencias primero. Solo cuando urgencias está vacía, atiende generales.
+
+### Resultado de la simulación
+- 3 urgencias atendidas primero: Luna (intoxicación), Kira (herida), Rocky (respiración)
+- 4 generales después: Toby, Max, Simón, Nala
+- Fin: 10:20 (7 pacientes × 20 min = 140 min desde las 8:00)
+
+### Problema: ¿es justo?
+Con esta lógica, si llegan urgencias continuamente los generales nunca se atienden (inanición). Soluciones posibles: tiempo máximo de espera, ratio urgencia/general, o aging de prioridad.
