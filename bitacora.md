@@ -24,3 +24,54 @@ cabeza
 ```
 
 **¿Qué ocurre?** El recorrido con `while (actual !== null)` solo visita el primer nodo porque `actual.siguiente` es `null` inmediatamente. Los nodos 2 y 3 siguen existiendo en memoria pero no se pueden alcanzar desde `cabeza`. En un sistema real esto significaría perder el historial clínico del paciente — exactamente el problema que describía la directora con las carpetas físicas.
+
+## MiniReto 2: El historial clínico como lista
+
+### Dibujos previos: ¿qué referencias cambian?
+
+**Agregar al final en lista vacía:**
+```
+Antes: cabeza → null, cola → null, tamaño = 0
+Después: cabeza → [A] ← cola, tamaño = 1
+```
+
+**Agregar al final con un nodo:**
+```
+Antes: cabeza → [A] ← cola
+Después: cabeza → [A] → [B] ← cola, tamaño = 2
+Cambia: cola.siguiente = nuevo, cola = nuevo
+```
+
+**Agregar al final con varios nodos:**
+```
+Antes: cabeza → [A] → [B] ← cola
+Después: cabeza → [A] → [B] → [C] ← cola, tamaño = 3
+Cambia: cola.siguiente = nuevo, cola = nuevo (mismos dos cambios siempre)
+```
+
+**Agregar al inicio en lista vacía:** igual que al final.
+
+**Agregar al inicio con un nodo:**
+```
+Antes: cabeza → [A] ← cola
+Después: cabeza → [W] → [A] ← cola, tamaño = 2
+Cambia: nuevo.siguiente = cabeza, cabeza = nuevo
+```
+
+**Agregar al inicio con varios nodos:**
+```
+Antes: cabeza → [W] → [A] ← cola
+Después: cabeza → [V] → [W] → [A] ← cola, tamaño = 3
+Cambia: nuevo.siguiente = cabeza, cabeza = nuevo (mismos dos cambios siempre)
+```
+
+### Complejidad de cada método
+
+| Método | Complejidad |
+|--------|-------------|
+| agregarAlFinal | O(1) — solo actualiza cola |
+| agregarAlInicio | O(1) — solo actualiza cabeza |
+| recorrer | O(n) — visita cada nodo |
+| aArreglo | O(n) — recorre toda la lista |
+| estaVacia | O(1) — compara tamanio |
+| obtenerTamanio | O(1) — retorna propiedad |
