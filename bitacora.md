@@ -238,3 +238,40 @@ Primera implementación anidaba el descuento: cada nivel aplicaba 10%.
 
 ### Brute force vs complemento
 `precioPaquete` suma todos los precios con recursión (brute force) y aplica el descuento una vez.
+
+## MiniReto 11: Historial recursivo
+
+### Métodos implementados en ListaEnlazada
+- `tamanioRecursivo()`: cuenta nodos recursivamente con función interna `contar(nodo)`
+- `costoTotalRecursivo()`: suma `dato.costo` recursivamente con `sumar(nodo)`
+- `buscarRecursivo(condicion)`: recorre nodos recursivamente, retorna `dato` del primero que cumpla
+- `imprimirAlReves()`: imprime en orden inverso usando call stack (primero recurre, luego imprime)
+
+### Prueba con lista pequeña (3 nodos — Lola)
+- tamanioRecursivo: 3 ✓
+- costoTotalRecursivo: $275.000 ✓
+- buscarRecursivo("Control peso"): encontrado ✓
+- buscarRecursivo("Rayos X"): no encontrado ✓
+- imprimirAlReves: Limpieza dental → Control peso → Vacunación ✓
+
+### Comparación iterativo vs recursivo (10.000 nodos)
+| Operación        | Iterativo      | Recursivo                        |
+|------------------|----------------|----------------------------------|
+| Tamaño           | 0ms            | ✗ Maximum call stack size exceeded |
+| Costo total      | 0ms            | ✗ Maximum call stack size exceeded |
+
+### Stack overflow con 100.000 nodos
+- tamanioRecursivo: ✗ Maximum call stack size exceeded
+- costoTotalRecursivo: ✗ Maximum call stack size exceeded
+
+### Decisión: versiones oficiales
+| Función            | ¿Oficial? | Reemplazo                      | Razón                        |
+|--------------------|-----------|--------------------------------|------------------------------|
+| tamanioRecursivo   | NO        | obtenerTamanio() (O(1))        | Stack overflow > 10k nodos   |
+| costoTotalRecursivo| NO        | recorrer() + acumulador        | Stack overflow > 10k nodos   |
+| buscarRecursivo    | NO        | buscar() iterativo             | Stack overflow > 10k nodos   |
+| imprimirAlReves    | NO        | aArreglo().reverse()           | Stack overflow > 10k nodos   |
+
+**Conclusión**: La recursión en listas enlazadas tiene costo O(n) en espacio de pila. Node.js tiene un
+límite de ~15.000 frames por defecto, lo que hace las versiones recursivas inutilizables para listas de
+más de ~10.000 nodos. Las versiones iterativas son O(1) en espacio y superiores en todos los casos.
