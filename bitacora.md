@@ -112,3 +112,25 @@ Cambio: anterior.siguiente = null, cola = anterior
 | eliminar cola | O(n) | Debe recorrer para encontrar el penúltimo nodo |
 
 **¿Por qué eliminar la cola requiere recorrer?** En una lista simplemente enlazada cada nodo apunta al siguiente, pero no al anterior. Para actualizar la cola necesitamos que el penúltimo nodo (el nuevo cola) tenga `siguiente = null`, y la única forma de llegar a él es recorrer desde la cabeza.
+
+## MiniReto 4: Patitas v0.1
+
+### Decisión de estructura
+Usé `Map` para almacenar historiales por mascota. Cada clave es el nombre de la mascota y el valor es una `ListaEnlazada` de atenciones.
+
+### Tabla: Lista enlazada vs Arreglo
+
+| Criterio | ListaEnlazada | Array |
+|----------|---------------|-------|
+| Agregar al final | O(1) con ref a cola | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) — desplaza todos |
+| Eliminar intermedio | O(n) buscar + O(1) reenlazar | O(n) — desplaza todos |
+| Acceso por índice | O(n) — recorrer | O(1) — directo |
+| Memoria | Nodos dispersos + refs | Bloque contiguo |
+
+**Conclusión**: Para un historial donde siempre agregamos al final y recorremos en orden, ambas sirven. La lista enlazada gana cuando hay muchas inserciones/eliminaciones en posiciones intermedias (corregir historiales). El arreglo gana si necesitamos acceso aleatorio por índice.
+
+### Datos cargados
+- Lola: 3 atenciones, total $275.000 (vacunación, control peso, limpieza dental)
+- Toby: 3 atenciones, total $265.000 (cojera, radiografía, vacunación)
+- Mía: 2 atenciones, total $280.000 (esterilización, control posquirúrgico $0)
