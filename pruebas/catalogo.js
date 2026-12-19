@@ -5,7 +5,7 @@ const {
   contarServicios,
   listarCatalogo,
   profundidad,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("=== MiniReto 9: Catálogo anidado recursivo ===\n");
 

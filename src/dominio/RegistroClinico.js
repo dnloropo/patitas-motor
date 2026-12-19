@@ -1,6 +1,6 @@
 // src/RegistroClinico.js — Registro clínico: historiales por mascota
 
-const ListaEnlazada = require("./ListaEnlazada");
+const ListaEnlazada = require("../estructuras/ListaEnlazada");
 
 class RegistroClinico {
   constructor() {

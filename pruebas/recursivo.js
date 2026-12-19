@@ -1,6 +1,6 @@
 // pruebas/recursivo.js — MiniReto 11: Operaciones recursivas en ListaEnlazada
 
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 console.log("=== MiniReto 11: Historial recursivo ===\n");
 

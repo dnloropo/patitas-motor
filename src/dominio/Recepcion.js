@@ -1,6 +1,6 @@
 // src/Recepcion.js — MiniReto 6: Recepción con dos colas (urgencias + generales)
 
-const Cola = require("./Cola");
+const Cola = require("../estructuras/Cola");
 
 class Recepcion {
   constructor() {

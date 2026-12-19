@@ -1,7 +1,7 @@
 // pruebas/nodos.js — MiniReto 1: La consulta cero
 // Crear nodos, enlazarlos y recorrerlos manualmente
 
-const Nodo = require("../src/Nodo");
+const Nodo = require("../src/estructuras/Nodo");
 
 // Tres atenciones de Lola, una gata de 4 años
 const nodo1 = new Nodo({

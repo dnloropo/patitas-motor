@@ -1,8 +1,8 @@
 // src/integracion.js — MiniReto 8: Integración v0.2 (simulación + editor + corrección)
 
-const RegistroClinico = require("./RegistroClinico");
-const Editor = require("./Editor");
-const Recepcion = require("./Recepcion");
+const RegistroClinico = require("./dominio/RegistroClinico");
+const Editor = require("./dominio/Editor");
+const Recepcion = require("./dominio/Recepcion");
 
 console.log("╔══════════════════════════════════════════════════════╗");
 console.log("║          PATITAS MOTOR v0.2 — INTEGRACIÓN           ║");

@@ -1,6 +1,6 @@
 // pruebas/lista-bordes.js — MiniReto 3: Casos borde de buscar, insertarDespuesDe, eliminar
 
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 let errores = 0;
 function verificar(nombre, condicion) {

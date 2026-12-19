@@ -1,6 +1,6 @@
 // src/simulacion.js — MiniReto 6: Simulación de sala de espera con prioridad
 
-const Recepcion = require("./Recepcion");
+const Recepcion = require("./dominio/Recepcion");
 
 const recepcion = new Recepcion();
 

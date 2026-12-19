@@ -1,7 +1,7 @@
 // pruebas/editor.js — MiniReto 7: Secuencia de deshacer/rehacer
 
-const RegistroClinico = require("../src/RegistroClinico");
-const Editor = require("../src/Editor");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
+const Editor = require("../src/dominio/Editor");
 
 console.log("=== MiniReto 7: Editor con Deshacer / Rehacer ===\n");
 

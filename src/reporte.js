@@ -1,6 +1,6 @@
 // src/reporte.js — MiniReto 4: Reporte de historiales clínicos (Patitas v0.1)
 
-const RegistroClinico = require("./RegistroClinico");
+const RegistroClinico = require("./dominio/RegistroClinico");
 
 const registro = new RegistroClinico();
 

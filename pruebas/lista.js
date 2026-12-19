@@ -1,6 +1,6 @@
 // pruebas/lista.js — MiniReto 2: Pruebas de ListaEnlazada
 
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 let errores = 0;
 

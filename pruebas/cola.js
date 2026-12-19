@@ -1,6 +1,6 @@
 // pruebas/cola.js — MiniReto 5: Cola FIFO + comparación con Array
 
-const Cola = require("../src/Cola");
+const Cola = require("../src/estructuras/Cola");
 
 console.log("=== MiniReto 5: Cola (FIFO) ===\n");
 

@@ -1,6 +1,6 @@
 // src/Editor.js — MiniReto 7: Editor con deshacer/rehacer usando dos pilas
 
-const Pila = require("./Pila");
+const Pila = require("../estructuras/Pila");
 const RegistroClinico = require("./RegistroClinico");
 
 class Editor {

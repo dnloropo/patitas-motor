@@ -275,3 +275,35 @@ Primera implementación anidaba el descuento: cada nivel aplicaba 10%.
 **Conclusión**: La recursión en listas enlazadas tiene costo O(n) en espacio de pila. Node.js tiene un
 límite de ~15.000 frames por defecto, lo que hace las versiones recursivas inutilizables para listas de
 más de ~10.000 nodos. Las versiones iterativas son O(1) en espacio y superiores en todos los casos.
+
+---
+
+## MiniReto 12 — Patitas v1.0
+
+### Reorganización de archivos
+Se reestructuró `src/` en dos subcarpetas:
+- `src/estructuras/`: Nodo, ListaEnlazada, Cola, Pila (estructuras de datos genéricas)
+- `src/dominio/`: RegistroClinico, Editor, Recepcion, catalogo (lógica de negocio)
+
+Se actualizaron todos los `require()` en archivos movidos y en pruebas.
+
+### demo.js — 5 secciones
+1. **Catálogo**: muestra árbol, conteo de servicios (8), rango de precios
+2. **Simulación**: 7 turnos (3 urgencias + 4 generales), orden correcto de atención
+3. **Corrección con Editor**: registro erróneo → deshacer → registro correcto
+4. **Historiales clínicos**: Lola ($275.000), Toby ($265.000), Mía ($280.000)
+5. **Búsqueda, ruta y paquete**: buscarServicio, rutaDeServicio, precioPaquete($702.000)
+
+### pruebas/todo.js — 38 pruebas
+Resultado: 38 OK, 0 FALLA. Cubre todas las estructuras y módulos de dominio.
+
+### README.md
+Tabla de complejidad completa para todas las estructuras y funciones.
+
+### Cierre de bitácora
+Los 12 MiniRetos cubren el camino desde un Nodo simple hasta un sistema completo:
+- Día 1 (MR 1–4): Fundamentos — Nodo, lista enlazada, operaciones CRUD, RegistroClinico
+- Día 2 (MR 5–8): Colas, pilas, prioridad, deshacer/rehacer, integración
+- Día 3 (MR 9–12): Recursión en árboles y listas, catálogo anidado, demo final
+
+Cada estructura fue implementada desde cero, sin dependencias externas.
