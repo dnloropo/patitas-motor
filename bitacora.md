@@ -160,3 +160,22 @@ Recepcion tiene dos colas: `urgencias` y `generales`. El método `siguiente()` s
 
 ### Problema: ¿es justo?
 Con esta lógica, si llegan urgencias continuamente los generales nunca se atienden (inanición). Soluciones posibles: tiempo máximo de espera, ratio urgencia/general, o aging de prioridad.
+
+## MiniReto 7: Deshacer y rehacer (Pila + Editor)
+
+### Patrón de dos pilas
+El Editor usa dos pilas: `pilaDeshacer` y `pilaRehacer`.
+- Cada acción (agregar/eliminar) se apila en deshacer
+- Al deshacer, la operación pasa a rehacer
+- Al rehacer, la operación vuelve a deshacer
+- Una acción nueva limpia la pila de rehacer (bifurcación)
+
+### Secuencia verificada
+1. agregar A → [A]
+2. agregar B → [A, B]
+3. eliminar A → [B]
+4. deshacer → [B, A] (restaura A)
+5. deshacer → [A] (deshace B)
+6. rehacer → [A, B] (re-agrega B)
+7. agregar C → [A, B, C] (limpia rehacer)
+8. rehacer → ⚠ vacía
