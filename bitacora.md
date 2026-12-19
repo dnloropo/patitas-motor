@@ -134,3 +134,16 @@ Usé `Map` para almacenar historiales por mascota. Cada clave es el nombre de la
 - Lola: 3 atenciones, total $275.000 (vacunación, control peso, limpieza dental)
 - Toby: 3 atenciones, total $265.000 (cojera, radiografía, vacunación)
 - Mía: 2 atenciones, total $280.000 (esterilización, control posquirúrgico $0)
+
+## MiniReto 5: Sala de espera (Cola FIFO)
+
+### Operaciones O(1)
+Todas las operaciones son O(1) porque mantenemos referencia a `frente` y `final`:
+- encolar: nuevo nodo al final, final.siguiente = nuevo, final = nuevo
+- desencolar: dato = frente.dato, frente = frente.siguiente
+- verFrente: retorna frente.dato
+
+### Benchmark 100k: Cola vs Array
+- Cola (nodos): 16ms
+- Array (push/shift): 725ms
+- Array.shift() es O(n) porque desplaza todos los elementos
