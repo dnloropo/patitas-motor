@@ -179,3 +179,18 @@ El Editor usa dos pilas: `pilaDeshacer` y `pilaRehacer`.
 6. rehacer → [A, B] (re-agrega B)
 7. agregar C → [A, B, C] (limpia rehacer)
 8. rehacer → ⚠ vacía
+
+## MiniReto 8: Patitas v0.2 — Integración
+
+### Flujo completo
+1. Cargar datos base (3 mascotas)
+2. Simulación de recepción (3 pacientes, prioridad urgencias)
+3. Error de recepcionista: atención a Mía que era para Luna → deshacer → registrar correctamente
+4. Validación: sala vacía ✓
+5. Estado final con 5 mascotas
+
+### Tabla de estructuras
+- ListaEnlazada: historial por mascota
+- Map: acceso O(1) por nombre
+- Cola (×2): urgencias y generales
+- Pila (×2): deshacer y rehacer
