@@ -75,3 +75,40 @@ Cambia: nuevo.siguiente = cabeza, cabeza = nuevo (mismos dos cambios siempre)
 | aArreglo | O(n) — recorre toda la lista |
 | estaVacia | O(1) — compara tamanio |
 | obtenerTamanio | O(1) — retorna propiedad |
+
+## MiniReto 3: Corregir el historial
+
+### Dibujos de los tres casos de eliminación
+
+**Eliminar la cabeza:**
+```
+Antes:  cabeza → [A] → [B] → [C] ← cola
+Después: cabeza → [B] → [C] ← cola
+Cambio: cabeza = cabeza.siguiente
+```
+
+**Eliminar nodo intermedio (B):**
+```
+Antes:  cabeza → [A] → [B] → [C] ← cola
+Después: cabeza → [A] → [C] ← cola
+Cambio: anterior.siguiente = actual.siguiente
+```
+
+**Eliminar la cola:**
+```
+Antes:  cabeza → [A] → [B] → [C] ← cola
+Después: cabeza → [A] → [B] ← cola (B.siguiente = null)
+Cambio: anterior.siguiente = null, cola = anterior
+```
+
+### Complejidad de cada operación
+
+| Operación | Complejidad | Justificación |
+|-----------|-------------|---------------|
+| buscar | O(n) | Recorre hasta encontrar |
+| insertarDespuesDe | O(n) | Busca el nodo, luego inserta en O(1) |
+| eliminar cabeza | O(1) | Solo cambia referencia cabeza |
+| eliminar intermedio | O(n) | Necesita encontrar el anterior |
+| eliminar cola | O(n) | Debe recorrer para encontrar el penúltimo nodo |
+
+**¿Por qué eliminar la cola requiere recorrer?** En una lista simplemente enlazada cada nodo apunta al siguiente, pero no al anterior. Para actualizar la cola necesitamos que el penúltimo nodo (el nuevo cola) tenga `siguiente = null`, y la única forma de llegar a él es recorrer desde la cabeza.
